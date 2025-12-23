@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 8: Mobile Commerce | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 8 • E-Commerce & Sosial
+          </div>
+
+          <h1>
+            Evolusi Belanja: Dari Ritel Tradisional ke Era Mobile Commerce yang
+            Dominan
+          </h1>
+
+          <div class="content">
+            <p>
+              Teknologi telah merevolusi sektor ritel. Setelah gelombang
+              <strong>e-commerce</strong> awal, fokus telah bergeser ke <strong>mobile commerce</strong>
+              (M-Commerce), yang memungkinkan transaksi dan interaksi pelanggan
+              kapan saja dan di mana saja, didorong oleh perangkat <strong>mobile</strong> dan
+              layanan berbasis lokasi.
+            </p>
+
+            <h2>Dari E-commerce ke Omnichannel</h2>
+            <p>
+              Meskipun <strong>Business-to-Consumer</strong> (B2C) <strong>e-commerce</strong> (penjualan
+              ritel <strong>online</strong>) dan <strong>Business-to-Business</strong> (B2B) serta
+              <strong>e-procurement</strong> (pengadaan <strong>online</strong>) tetap penting, strategi ritel
+              modern harus bersifat <strong>omnichannel</strong>—memberikan pengalaman
+              pelanggan yang mulus di semua saluran (fisik, web, <strong>mobile</strong>).
+            </p>
+
+            <h2>Mobile Commerce (M-Commerce)</h2>
+            <p>
+              M-Commerce memungkinkan transaksi yang sangat fleksibel dan sering
+              kali didukung oleh data lokasi:
+            </p>
+            <ul>
+              <li>
+                <strong>Layanan Berbasis Lokasi (LBS):</strong> Pemasaran yang ditargetkan
+                berdasarkan lokasi geografis pengguna (<strong>location-based
+                marketing</strong>), seperti penawaran khusus saat pengguna mendekati
+                toko.
+              </li>
+              <li>
+                <strong>Mobile Advertising:</strong> Iklan yang dikirimkan secara khusus ke
+                perangkat <strong>mobile</strong>.
+              </li>
+              <li>
+                <strong>QR Codes & 2D Tags:</strong> Digunakan untuk memfasilitasi transaksi
+                atau untuk memberikan informasi produk tambahan di dalam toko
+                fisik.
+              </li>
+            </ul>
+
+            <h2>Inovasi Pembayaran Mobile dan Keuangan</h2>
+            <p>
+              Salah satu pendorong utama M-Commerce adalah kemudahan transaksi.
+              Pembayaran dan layanan keuangan kini bergerak sepenuhnya ke
+              <strong>mobile</strong>:
+            </p>
+            <ul>
+              <li>
+                <strong>Mobile Wallets:</strong> Aplikasi yang menyimpan informasi pembayaran
+                pengguna dan memungkinkan transaksi tanpa kartu fisik (misalnya
+                Apple Pay, Google Wallet).
+              </li>
+              <li>
+                <strong>Mobile Banking:</strong> Aplikasi yang menyediakan semua fungsi
+                perbankan di perangkat <strong>mobile</strong>.
+              </li>
+              <li>
+                <strong>Microfinance:</strong> Layanan keuangan yang diaktifkan <strong>mobile</strong>
+                untuk populasi yang tidak memiliki akses ke perbankan
+                tradisional.
+              </li>
+            </ul>
+
+            <h2>Keamanan dalam M-Commerce</h2>
+            <p>
+              Meskipun nyaman, M-Commerce menimbulkan tantangan keamanan yang
+              unik. Perlindungan data transaksi dan identitas pengguna melalui
+              enkripsi yang kuat dan otentikasi multi-faktor adalah mutlak
+              diperlukan untuk membangun kepercayaan pelanggan.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Prioritaskan strategi <strong>mobile</strong> Anda dengan memastikan website Anda
+              responsif, aplikasi Anda intuitif, dan pengalaman <strong>e-commerce</strong>
+              Anda dioptimalkan untuk perangkat <strong>mobile</strong>. Inilah cara Anda
+              mempertahankan pelanggan dan mendominasi pasar ritel masa depan.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-7.html" class="nav-prev"
+              >← Bab 7: Jaringan Sosial</a
+            >
+            <a href="artikel-9.html" class="nav-next">Bab 9: Fungsi Bisnis →</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

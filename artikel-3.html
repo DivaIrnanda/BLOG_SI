@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 3: Big Data Analytics | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 3 • Data & Analytics
+          </div>
+
+          <h1>
+            Menggali Emas dari Data: Kekuatan Big Data Analytics dan Kecerdasan
+            Bisnis (BI)
+          </h1>
+
+          <div class="content">
+            <p>
+              Volume data yang masif saat ini, termasuk data yang dihasilkan
+              mesin (<strong>machine-generated data</strong>) dan interaksi sosial, menuntut
+              pendekatan baru untuk manajemen dan analisis data. Inilah mengapa
+              <strong>Big Data Analytics</strong> menjadi sangat krusial—untuk menemukan pola,
+              memprediksi hasil, dan mengoptimalkan keputusan operasional.
+            </p>
+
+            <h2>Konsep Big Data: 5 V's</h2>
+            <p>
+              Big Data didefinisikan oleh karakteristik 5 V's, yang melampaui
+              kemampuan database relasional tradisional:
+            </p>
+            <ul>
+              <li><strong>Volume:</strong> Jumlah data yang sangat besar.</li>
+              <li>
+                <strong>Velocity:</strong> Kecepatan data dihasilkan dan harus diproses
+                (seringkali <strong>streaming</strong> <strong>real-time</strong>).
+              </li>
+              <li>
+                <strong>Variety:</strong> Jenis data yang beragam, termasuk data terstruktur,
+                semi-terstruktur (JSON, XML), dan tidak terstruktur (teks,
+                video, sensor).
+              </li>
+              <li><strong>Veracity (Kebenaran):</strong> Kualitas dan akurasi data.</li>
+              <li>
+                <strong>Value (Nilai):</strong> Potensi nilai yang dapat diekstraksi dari
+                data.
+              </li>
+            </ul>
+
+            <h2>Database Tradisional vs. Big Data Tools</h2>
+            <p>
+              Database Management Systems (DBMS) adalah tulang punggung
+              penyimpanan data terstruktur. Namun, untuk volume dan variasi Big
+              Data, diperlukan alat baru:
+            </p>
+            <ul>
+              <li>
+                <strong>Data Warehouse:</strong> Menyimpan data historis dan terintegrasi,
+                dirancang untuk kueri kompleks dan pelaporan BI.
+              </li>
+              <li>
+                <strong>Data Lake:</strong> Repositori besar untuk menyimpan data mentah
+                dalam format aslinya.
+              </li>
+              <li>
+                <strong>Hadoop:</strong> Kerangka kerja <strong>open-source</strong> yang memungkinkan
+                pemrosesan terdistribusi set data besar di seluruh <strong>cluster</strong>
+                komputer.
+              </li>
+              <li>
+                <strong>NoSQL:</strong> Database non-relasional yang lebih fleksibel untuk
+                menangani data bervariasi dan tidak terstruktur (misalnya
+                MongoDB, Cassandra).
+              </li>
+            </ul>
+
+            <h2>Kecerdasan Bisnis (Business Intelligence / BI)</h2>
+            <p>
+              BI mencakup arsitektur, alat, database, aplikasi, dan metodologi
+              yang mengubah data mentah menjadi informasi yang bermakna dan
+              berguna. Tujuannya adalah untuk memungkinkan wawasan strategis.
+              Teknik-teknik yang digunakan meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>Data Mining:</strong> Menemukan pola dan hubungan tersembunyi dari
+                data besar, sering digunakan untuk segmentasi pelanggan dan
+                prediksi <strong>churn</strong>.
+              </li>
+              <li>
+                <strong>Text Mining:</strong> Mengekstrak informasi berharga dari data
+                tekstual, seperti email, ulasan pelanggan, atau dokumen.
+              </li>
+              <li>
+                <strong>Web Mining:</strong> Analisis perilaku di situs web untuk memahami
+                pola navigasi dan preferensi pengguna.
+              </li>
+            </ul>
+
+            <h2>Manajemen Catatan Elektronik</h2>
+            <p>
+              Selain analisis, pengelolaan catatan elektronik sangat penting
+              untuk kepatuhan (<strong>compliance</strong>) dan sebagai perlindungan hukum. Hal
+              ini memastikan bahwa catatan digital yang penting dikelola sesuai
+              siklus hidup data, termasuk penyimpanan yang aman dan penghancuran
+              yang tepat waktu.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Perusahaan yang berorientasi pada data berada di garis depan
+              persaingan. Manfaatkan <strong>Big Data Analytics</strong> dan BI, serta pastikan
+              fondasi tata kelola data Anda kuat, untuk mengubah data mentah
+              menjadi keunggulan strategis yang berkelanjutan.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-2.html" class="nav-prev"
+              >← Bab 2: Tata Kelola Data</a
+            >
+            <a href="artikel-4.html" class="nav-next">Bab 4: Jaringan →</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 13: Manajemen Proyek dan SDLC | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 13 • Etika & Proyek
+          </div>
+
+          <h1>Menguasai Proyek IT: Dari Perencanaan hingga SDLC</h1>
+
+          <div class="content">
+            <p>
+              Manajemen proyek adalah disiplin kunci untuk memastikan bahwa
+              inisiatif IT disampaikan sesuai jadwal, anggaran, dan lingkup.
+              Mengingat tingginya tingkat kegagalan proyek IT, penerapan
+              metodologi yang disiplin sangat krusial.
+            </p>
+
+            <h2>Segitiga Manajemen Proyek (Triple Constraint)</h2>
+            <p>
+              Setiap proyek dikendalikan oleh tiga kendala utama: <strong>Scope</strong>
+              (Lingkup), <strong>Time</strong> (Waktu/Jadwal), dan <strong>Cost</strong> (Biaya/Anggaran).
+              Perubahan pada satu kendala pasti memengaruhi dua kendala lainnya.
+              Kegagalan paling umum adalah <strong>scope creep</strong> (perluasan lingkup yang
+              tidak terkontrol) yang menyebabkan proyek melebihi anggaran dan
+              jadwal.
+            </p>
+
+            <h3>Perencanaan dan Tools Utama</h3>
+            <p>
+              Tahap perencanaan mendefinisikan keberhasilan. Alat dan dokumen
+              kunci meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>Statement of Work (SOW):</strong> Dokumen formal yang
+                mendefinisikan semua tugas, hasil, dan tujuan proyek.
+              </li>
+              <li>
+                <strong>Work Breakdown Structure (WBS):</strong> Pemecahan hierarkis
+                pekerjaan total proyek menjadi komponen yang lebih kecil dan
+                mudah dikelola.
+              </li>
+              <li>
+                <strong>Diagram Gantt & PERT:</strong> Digunakan untuk penjadwalan dan
+                visualisasi ketergantungan tugas.
+              </li>
+            </ul>
+
+            <h2>System Development Life Cycle (SDLC)</h2>
+            <p>
+              SDLC adalah proses formal yang terstruktur untuk mengembangkan,
+              memelihara, dan mengganti sistem informasi. Model SDLC yang umum
+              meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>Model Waterfall (Air Terjun):</strong> Metode linier yang berurutan.
+                Cocok untuk proyek dengan persyaratan yang sangat jelas dan
+                stabil.
+              </li>
+              <li>
+                <strong>Model Agile:</strong> Metode iteratif dan inkremental yang fokus pada
+                kolaborasi pelanggan dan respons terhadap perubahan. Cocok untuk
+                proyek yang kompleks dan cepat berubah.
+              </li>
+            </ul>
+            <p>
+              Tahapan umum SDLC meliputi studi kelayakan, analisis sistem,
+              desain, implementasi (pengkodean dan pengujian), dan pemeliharaan.
+            </p>
+
+            <h2>Peran Manajemen Risiko</h2>
+            <p>
+              Mengidentifikasi, menilai, dan memitigasi risiko adalah bagian
+              integral dari manajemen proyek. Risiko IT mencakup risiko teknis
+              (kesalahan sistem), risiko bisnis (perubahan persyaratan), dan
+              risiko proyek (kekurangan sumber daya).
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Jadilah manajer proyek yang efektif. Pilihlah metodologi
+              (Waterfall atau Agile) yang tepat untuk proyek Anda, patuhi
+              <strong>triple constraint</strong>, dan ikuti SDLC untuk memastikan proyek IT
+              Anda berhasil dan memberikan nilai yang ditargetkan.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-12.html" class="nav-prev">← Bab 12: Strategi IT</a>
+            <a href="artikel-14.html" class="nav-next"
+              >Bab 14: Risiko Etika →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

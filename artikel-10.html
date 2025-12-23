@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 10: Enterprise Systems | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 10 • Aplikasi Bisnis
+          </div>
+
+          <h1>
+            Membangun Perusahaan Terpadu: ERP, SCM, CRM, dan Inovasi 3D Printing
+          </h1>
+
+          <div class="content">
+            <p>
+              Sistem perusahaan (<strong>Enterprise Systems</strong>) adalah aplikasi
+              komprehensif yang dirancang untuk mengintegrasikan semua fungsi
+              bisnis utama di seluruh organisasi, menciptakan pandangan tunggal
+              tentang perusahaan. ERP, SCM, dan CRM adalah pilar utama dari
+              arsitektur perusahaan modern.
+            </p>
+
+            <h2>Enterprise Resource Planning (ERP)</h2>
+            <p>
+              ERP mengintegrasikan perencanaan, manufaktur, penjualan,
+              pemasaran, dan SDM ke dalam satu sistem tunggal. Tujuan utamanya
+              adalah standarisasi dan otomatisasi proses bisnis untuk
+              meningkatkan efisiensi. Namun, implementasi ERP sangat menantang
+              dan membutuhkan:
+            </p>
+            <ul>
+              <li>
+                <strong>Manajemen Perubahan:</strong> Mengatasi resistensi karyawan terhadap
+                proses baru.
+              </li>
+              <li>
+                <strong>Kustomisasi yang Hati-hati:</strong> Menghindari kustomisasi
+                berlebihan yang dapat meningkatkan biaya dan kompleksitas
+                pemeliharaan.
+              </li>
+              <li>
+                <strong>Dukungan Manajemen Puncak:</strong> Komitmen dari kepemimpinan untuk
+                memastikan keselarasan strategis.
+              </li>
+            </ul>
+
+            <h2>Supply Chain Management (SCM)</h2>
+            <p>
+              SCM berfokus pada aliran data, uang, dan material dari pemasok ke
+              pelanggan. SCM yang efektif memungkinkan perusahaan mengurangi
+              biaya inventaris, meningkatkan responsivitas, dan meningkatkan
+              kolaborasi dengan mitra dagang. Lima komponen utama SCM adalah:
+              Planning, Sourcing, Manufacturing, Delivery, dan Return.
+            </p>
+
+            <h2>Customer Relationship Management (CRM)</h2>
+            <p>
+              CRM adalah strategi dan sistem untuk mengelola dan menganalisis
+              interaksi pelanggan dan data sepanjang siklus hidup pelanggan.
+              Tiga komponen utamanya adalah:
+            </p>
+            <ul>
+              <li>
+                <strong>Operational CRM:</strong> Mendukung proses bisnis yang berhubungan
+                dengan pelanggan (penjualan, pemasaran, layanan).
+              </li>
+              <li>
+                <strong>Analytical CRM:</strong> Menggunakan data pelanggan untuk wawasan
+                bisnis dan pengambilan keputusan.
+              </li>
+              <li>
+                <strong>Collaborative CRM:</strong> Mengaktifkan interaksi di seluruh saluran
+                komunikasi.
+              </li>
+            </ul>
+
+            <h2>Teknologi Inovatif: 3D Printing</h2>
+            <p>
+              Teknologi seperti 3D <strong>Printing</strong> atau <strong>Additive Manufacturing</strong>
+              mengubah manufaktur. Teknologi ini memungkinkan produksi prototipe
+              cepat, kustomisasi massal, dan mempersingkat rantai pasokan dengan
+              memproduksi barang sesuai permintaan dan dekat dengan pelanggan.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Sistem perusahaan menyediakan integrasi yang dibutuhkan untuk
+              operasi global. Pilih dan implementasikan sistem Anda dengan
+              bijak. Integrasi penuh di antara ERP, SCM, dan CRM adalah kunci
+              untuk memaksimalkan hasil strategis, didukung oleh teknologi
+              inovatif seperti 3D <strong>Printing</strong>.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-9.html" class="nav-prev">← Bab 9: Fungsi Bisnis</a>
+            <a href="artikel-11.html" class="nav-next"
+              >Bab 11: Visualisasi Data →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

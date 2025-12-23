@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 6: Teknologi Pencarian | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 6 • E-Commerce & Sosial
+          </div>
+
+          <h1>
+            Menguasai Perhatian Konsumen: SEO, Pencarian Semantik, dan Mesin
+            Rekomendasi
+          </h1>
+
+          <div class="content">
+            <p>
+              Di dunia di mana informasi berlimpah, kemampuan untuk ditemukan
+              oleh pelanggan adalah prasyarat utama untuk sukses. Strategi
+              pencarian dan personalisasi melalui mesin rekomendasi adalah kunci
+              untuk menarik dan mempertahankan pembeli di platform <strong>e-commerce</strong>
+              maupun website perusahaan.
+            </p>
+
+            <h2>Pencarian Berbayar vs. Organik (SEO vs. SEM)</h2>
+            <p>
+              Strategi <strong>Search Engine Marketing</strong> (SEM) memiliki dua komponen
+              utama:
+            </p>
+            <ul>
+              <li>
+                <strong>SEO (Search Engine Optimization):</strong> Upaya untuk memastikan
+                peringkat tinggi secara alami (<strong>organic search</strong>) tanpa membayar.
+                Ini melibatkan optimasi kata kunci, kualitas konten, struktur
+                situs, dan otoritas tautan (<strong>backlinks</strong>).
+              </li>
+              <li>
+                <strong>PPC (Pay-Per-Click):</strong> Strategi berbayar di mana iklan
+                ditampilkan berdasarkan kueri pengguna. PPC memungkinkan
+                penargetan demografis dan geografis yang sangat presisi.
+              </li>
+            </ul>
+            <p>
+              Pendekatan yang seimbang, menggabungkan otoritas jangka panjang
+              dari SEO dan kecepatan serta fleksibilitas PPC, adalah yang paling
+              efektif.
+            </p>
+
+            <h2>Evolusi Pencarian: Semantik dan Kecerdasan Buatan</h2>
+            <p>
+              Mesin pencari modern tidak lagi hanya mencocokkan kata kunci.
+              Mereka menggunakan <strong>Semantic Technology</strong> dan Kecerdasan Buatan
+              (AI) untuk memahami:
+            </p>
+            <ul>
+              <li>
+                <strong>Makna Kontekstual:</strong> Memahami maksud (<strong>intent</strong>) di balik kueri
+                pengguna, bukan hanya kata-kata.
+              </li>
+              <li>
+                <strong>Pencarian Berbasis Suara dan Gambar:</strong> Memperluas cara
+                interaksi pengguna dengan informasi.
+              </li>
+              <li>
+                <strong>Knowledge Graph:</strong> Basis pengetahuan yang digunakan mesin
+                pencari untuk menyajikan jawaban langsung, bukan hanya tautan.
+              </li>
+            </ul>
+
+            <h2>Mesin Rekomendasi</h2>
+            <p>
+              Mesin rekomendasi adalah alat yang ampuh untuk meningkatkan
+              penjualan (<strong>up-selling</strong> dan <strong>cross-selling</strong>) dan loyalitas
+              pelanggan dengan menyarankan produk, layanan, atau konten yang
+              relevan. Ada dua jenis utama:
+            </p>
+            <ul>
+              <li>
+                <strong>Collaborative Filtering:</strong> Merekomendasikan item berdasarkan
+                preferensi pengguna yang mirip.
+              </li>
+              <li>
+                <strong>Content-Based Filtering:</strong> Merekomendasikan item yang serupa
+                dengan item yang pernah disukai pengguna di masa lalu.
+              </li>
+            </ul>
+            <p>
+              Personalisasi ini menjadi ekspektasi standar pelanggan di platform
+              <strong>e-commerce</strong> terkemuka.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Pahami perilaku pencarian pelanggan Anda. Jadikan teknologi
+              pencarian, baik organik maupun berbayar, serta mesin rekomendasi,
+              sebagai pendorong trafik, konversi, dan pengalaman pelanggan yang
+              dipersonalisasi.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-5.html" class="nav-prev"
+              >← Bab 5: Keamanan Siber</a
+            >
+            <a href="artikel-7.html" class="nav-next"
+              >Bab 7: Jaringan Sosial →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

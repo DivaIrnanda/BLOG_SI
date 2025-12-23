@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semua Artikel Blog | Insight Digital</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* RESET DAN FONT DASAR */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f4f4f9;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* HEADER DAN NAVIGASI */
+      header {
+        background: #007bff;
+        color: white;
+        padding: 15px 0;
+        border-bottom: 5px solid #0056b3;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(1.3em, 4vw, 1.8em);
+        font-weight: 800;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      nav ul a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        font-size: clamp(0.9em, 2vw, 1em);
+      }
+
+      nav ul a:hover {
+        color: #ffd700;
+      }
+
+      /* HAMBURGER MENU */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: white;
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 3px;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+      }
+
+      /* TOMBOL */
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-top: 10px;
+        border-radius: 5px;
+        text-decoration: none;
+        text-align: center;
+        font-weight: bold;
+        transition: background-color 0.3s;
+        font-size: clamp(0.9em, 2vw, 1em);
+      }
+
+      .btn.small {
+        padding: 5px 10px;
+        font-size: clamp(0.75em, 1.5vw, 0.8em);
+        background-color: #f8f9fa;
+        color: #007bff;
+        border: 1px solid #007bff;
+      }
+
+      .btn.small:hover {
+        background-color: #e2e6ea;
+      }
+
+      /* BLOG LIST PAGE */
+      .blog-list-page h2 {
+        text-align: center;
+        color: #007bff;
+        margin-top: 30px;
+        margin-bottom: 40px;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(1.5em, 4vw, 2em);
+      }
+
+      .blog-layout {
+        display: flex;
+        gap: 30px;
+        padding-bottom: 50px;
+        flex-wrap: wrap;
+      }
+
+      .sidebar {
+        flex: 1;
+        min-width: min(250px, 100%);
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        height: fit-content;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .sidebar h3 {
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+        color: #007bff;
+        font-size: clamp(1.1em, 3vw, 1.3em);
+      }
+
+      .sidebar ul {
+        list-style: none;
+      }
+
+      .sidebar li {
+        margin-bottom: 10px;
+      }
+
+      .sidebar a {
+        color: #333;
+        text-decoration: none;
+        display: block;
+        padding: 8px;
+        transition: all 0.2s;
+        font-size: clamp(0.9em, 2vw, 1em);
+        border-radius: 4px;
+      }
+
+      .sidebar a:hover {
+        color: #0056b3;
+        background-color: #f0f8ff;
+      }
+
+      .articles {
+        flex: 3;
+        min-width: min(300px, 100%);
+      }
+
+      .article-card {
+        background: white;
+        padding: clamp(20px, 3vw, 25px);
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .article-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .article-card h3 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: clamp(1.2em, 3vw, 1.5em);
+        line-height: 1.3;
+      }
+
+      .article-card p {
+        margin-bottom: 15px;
+        font-size: clamp(0.9em, 2vw, 1em);
+        line-height: 1.6;
+      }
+
+      .article-meta {
+        font-size: clamp(0.8em, 1.8vw, 0.85em);
+        color: #6c757d;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #343a40;
+        color: white;
+        padding: 20px 15px;
+        text-align: center;
+        font-size: clamp(0.85em, 2vw, 0.9em);
+        margin-top: 30px;
+      }
+
+      /* RESPONSIVE - TABLET */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        nav {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: #007bff;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+
+        nav.active {
+          max-height: 300px;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+          flex-direction: column;
+          gap: 0;
+          padding: 15px 0;
+        }
+
+        nav ul li {
+          margin: 0;
+          text-align: center;
+          padding: 10px 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul li:last-child {
+          border-bottom: none;
+        }
+
+        nav ul a {
+          display: block;
+          padding: 10px 20px;
+        }
+
+        .blog-layout {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          order: 2;
+          margin-top: 20px;
+        }
+
+        .articles {
+          width: 100%;
+          order: 1;
+        }
+      }
+
+      /* RESPONSIVE - MOBILE */
+      @media (max-width: 480px) {
+        .container {
+          width: 95%;
+          padding: 0 10px;
+        }
+
+        .blog-list-page h2 {
+          margin-top: 20px;
+          margin-bottom: 25px;
+        }
+
+        .article-card {
+          padding: 15px;
+        }
+
+        .btn.small {
+          width: 100%;
+          display: block;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="blog-list-page">
+      <div class="container">
+        <h2>📚 Semua Artikel Strategi IT & Manajemen</h2>
+        <div class="blog-layout">
+          <aside class="sidebar">
+            <h3>Kategori Materi</h3>
+            <ul>
+              <li>
+                <a href="#kategori-strategi"
+                  >Strategi & Manajemen (Bab 1, 12)</a
+                >
+              </li>
+              <li>
+                <a href="#kategori-infra"
+                  >Infrastruktur & Keamanan (Bab 2, 4, 5)</a
+                >
+              </li>
+              <li><a href="#kategori-data">Data & Analytics (Bab 3, 11)</a></li>
+              <li>
+                <a href="#kategori-ecommerce"
+                  >E-Commerce & Sosial (Bab 6, 7, 8)</a
+                >
+              </li>
+              <li>
+                <a href="#kategori-aplikasi">Aplikasi Bisnis (Bab 9, 10)</a>
+              </li>
+              <li><a href="#kategori-etika">Etika & Proyek (Bab 13, 14)</a></li>
+            </ul>
+          </aside>
+
+          <section class="articles">
+            <div class="article-card" id="kategori-strategi">
+              <div class="article-meta">Bab 1 • Strategi & Manajemen</div>
+              <h3>
+                Menavigasi Gelombang Digital: Strategi Bisnis di Era Konvergensi
+                Teknologi
+              </h3>
+              <p>
+                Setiap bisnis, besar maupun kecil, kini adalah bisnis digital.
+                Era baru ini ditandai oleh konvergensi teknologi besar yang
+                memungkinkan wawasan dan keputusan real-time.
+              </p>
+              <a href="artikel-1.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-infra">
+              <div class="article-meta">Bab 2 • Infrastruktur & Keamanan</div>
+              <h3>
+                Data Bersih, Bisnis Sehat: Pentingnya Tata Kelola Data dan
+                Arsitektur IT
+              </h3>
+              <p>
+                Kinerja jangka panjang perusahaan bergantung pada dua pilar
+                utama: tata kelola data yang kuat dan arsitektur IT yang solid.
+                Tanpa fondasi ini, data kotor dapat menciptakan risiko besar.
+              </p>
+              <a href="artikel-2.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-data">
+              <div class="article-meta">Bab 3 • Data & Analytics</div>
+              <h3>
+                Menggali Emas dari Data: Kekuatan Big Data Analytics dan
+                Kecerdasan Bisnis (BI)
+              </h3>
+              <p>
+                Volume data yang masif saat ini menuntut pendekatan baru untuk
+                manajemen data. Inilah mengapa Big Data Analytics, termasuk alat
+                seperti Hadoop dan NoSQL, menjadi sangat krusial.
+              </p>
+              <a href="artikel-3.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-infra">
+              <div class="article-meta">Bab 4 • Infrastruktur & Keamanan</div>
+              <h3>
+                Masa Depan Konektivitas: Mengoptimalkan Jaringan dan Menuju
+                Operasi Berkelanjutan
+              </h3>
+              <p>
+                Jaringan data—dari alamat IP hingga API—adalah urat nadi operasi
+                modern. Operasi jaringan harus mempertimbangkan isu
+                keberlanjutan dan etika.
+              </p>
+              <a href="artikel-4.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-infra">
+              <div class="article-meta">Bab 5 • Infrastruktur & Keamanan</div>
+              <h3>
+                Benteng Digital Anda: Strategi Komprehensif untuk Keamanan Siber
+                dan Kepatuhan
+              </h3>
+              <p>
+                Ancaman siber terus berkembang, menjadikannya risiko utama dalam
+                berbisnis. Manajemen risiko siber adalah prioritas manajemen
+                yang melibatkan pertahanan berlapis.
+              </p>
+              <a href="artikel-5.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-ecommerce">
+              <div class="article-meta">Bab 6 • E-Commerce & Sosial</div>
+              <h3>
+                Menguasai Perhatian Konsumen: SEO, Pencarian Semantik, dan Mesin
+                Rekomendasi
+              </h3>
+              <p>
+                Di dunia di mana perhatian adalah sumber daya langka, bisnis
+                perlu menggunakan teknologi untuk menarik dan mempertahankan
+                pembeli melalui pencarian dan personalisasi.
+              </p>
+              <a href="artikel-6.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-ecommerce">
+              <div class="article-meta">Bab 7 • E-Commerce & Sosial</div>
+              <h3>
+                Kekuatan Web 2.0: Membangun Komunitas dan Mengukur Kinerja
+                Sosial
+              </h3>
+              <p>
+                Web 2.0, atau Social Web, telah mengubah cara bisnis
+                berinteraksi dengan pelanggan. *Engagement* melalui konten
+                adalah kunci utamanya.
+              </p>
+              <a href="artikel-7.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-ecommerce">
+              <div class="article-meta">Bab 8 • E-Commerce & Sosial</div>
+              <h3>
+                Evolusi Belanja: Dari Ritel Tradisional ke Era Mobile Commerce
+                yang Dominan
+              </h3>
+              <p>
+                Teknologi telah merevolusi sektor ritel. Saat ini, fokus telah
+                bergeser ke *e-commerce* dan, yang lebih penting, *mobile
+                commerce* dan transaksi berbasis lokasi.
+              </p>
+              <a href="artikel-8.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-aplikasi">
+              <div class="article-meta">Bab 9 • Aplikasi Bisnis</div>
+              <h3>
+                IT sebagai Mesin Efisiensi: Mengoptimalkan Fungsi Bisnis Inti
+              </h3>
+              <p>
+                Sistem informasi terapan membantu mengatasi tantangan bisnis di
+                semua tingkatan manajemen, mulai dari manufaktur (MES) hingga
+                akuntansi (XBRL).
+              </p>
+              <a href="artikel-9.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-aplikasi">
+              <div class="article-meta">Bab 10 • Aplikasi Bisnis</div>
+              <h3>
+                Membangun Perusahaan Terpadu: ERP, SCM, CRM, dan Inovasi 3D
+                Printing
+              </h3>
+              <p>
+                Sistem perusahaan (*Enterprise Systems*) mengintegrasikan semua
+                fungsi bisnis utama. ERP, SCM, dan CRM membentuk keunggulan
+                operasional yang komprehensif.
+              </p>
+              <a href="artikel-10.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-data">
+              <div class="article-meta">Bab 11 • Data & Analytics</div>
+              <h3>
+                Seni Membuat Keputusan: Mengubah Data Menjadi Wawasan Visual
+              </h3>
+              <p>
+                Volume data yang besar membutuhkan cara yang efektif untuk
+                dipahami. Visualisasi data, *Digital Dashboards*, dan GIS
+                mempercepat pemahaman dan penemuan pola.
+              </p>
+              <a href="artikel-11.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-strategi">
+              <div class="article-meta">Bab 12 • Strategi & Manajemen</div>
+              <h3>
+                Menyelaraskan Teknologi dengan Tujuan Bisnis: Peran Strategi IT
+                dan Balanced Scorecard
+              </h3>
+              <p>
+                Strategi IT yang efektif harus selaras dengan strategi bisnis
+                perusahaan. *Balanced Scorecard* digunakan untuk mengukur
+                kontribusi nilai IT.
+              </p>
+              <a href="artikel-12.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-etika">
+              <div class="article-meta">Bab 13 • Etika & Proyek</div>
+              <h3>Menguasai Proyek IT: Dari Perencanaan hingga SDLC</h3>
+              <p>
+                Manajemen proyek adalah disiplin kunci untuk memastikan bahwa
+                inisiatif IT disampaikan sesuai jadwal, anggaran, dan lingkup.
+                SDLC adalah proses formal pengembangannya.
+              </p>
+              <a href="artikel-13.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+
+            <div class="article-card" id="kategori-etika">
+              <div class="article-meta">Bab 14 • Etika & Proyek</div>
+              <h3>
+                Etika di Garis Depan Teknologi: Mengelola Risiko Privasi dan
+                Inovasi
+              </h3>
+              <p>
+                Inovasi IT membawa risiko etika dan tantangan baru, terutama
+                terkait privasi dan pembajakan. Penting untuk memimpin dengan
+                tanggung jawab.
+              </p>
+              <a href="artikel-14.html" class="btn small">Baca Selengkapnya</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const nav = document.getElementById("nav");
+
+      hamburger.addEventListener("click", function () {
+        this.classList.toggle("active");
+        nav.classList.toggle("active");
+      });
+
+      // Tutup menu ketika link diklik
+      const navLinks = nav.querySelectorAll("a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          hamburger.classList.remove("active");
+          nav.classList.remove("active");
+        });
+      });
+
+      // Tutup menu ketika klik di luar menu
+      document.addEventListener("click", function (event) {
+        const isClickInside =
+          nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains("active")) {
+          hamburger.classList.remove("active");
+          nav.classList.remove("active");
+        }
+      });
+
+      // Smooth scroll untuk link kategori di sidebar
+      document.querySelectorAll('.sidebar a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

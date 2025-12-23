@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 2: Tata Kelola Data dan Arsitektur IT | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 2 • Infrastruktur & Keamanan
+          </div>
+
+          <h1>
+            Data Bersih, Bisnis Sehat: Pentingnya Tata Kelola Data dan
+            Arsitektur IT
+          </h1>
+
+          <div class="content">
+            <p>
+              Kinerja jangka panjang dan kemampuan pengambilan keputusan
+              perusahaan bergantung pada dua pilar utama: tata kelola data yang
+              kuat dan arsitektur IT yang solid. Tanpa fondasi ini, data kotor
+              dapat menciptakan risiko besar, mulai dari ketidakakuratan laporan
+              keuangan hingga denda regulasi.
+            </p>
+
+            <h2>Tata Kelola Data (Data Governance)</h2>
+            <p>
+              Tata kelola data adalah serangkaian proses yang mendefinisikan
+              siapa yang bertanggung jawab atas data, bagaimana data disimpan,
+              diakses, dan kualitasnya. Hal ini sangat penting untuk mendapatkan
+              nilai maksimal dari data, terutama data perilaku pelanggan. Tata
+              kelola memastikan:
+            </p>
+            <ul>
+              <li>
+                <strong>Kualitas Data:</strong> Akurasi, konsistensi, integritas, dan
+                kelengkapan data.
+              </li>
+              <li>
+                <strong>Kepatuhan Regulasi:</strong> Memenuhi persyaratan hukum seperti GDPR
+                (Eropa) atau undang-undang privasi lokal.
+              </li>
+              <li>
+                <strong>Master Data Management (MDM):</strong> Proses yang berfokus pada
+                pengelolaan entitas kunci yang stabil—seperti pelanggan, produk,
+                pemasok, dan lokasi—yang mendasari semua aktivitas bisnis. MDM
+                memastikan bahwa setiap sistem menggunakan satu "versi
+                kebenaran" yang sama.
+              </li>
+            </ul>
+
+            <h2>Arsitektur Perusahaan (Enterprise Architecture / EA)</h2>
+            <p>
+              EA adalah cetak biru untuk mengelola dan mengintegrasikan
+              informasi, proses bisnis, dan sistem dalam suatu organisasi. EA
+              bertujuan untuk memetakan kondisi saat ini (<strong>as-is</strong>) dan merancang
+              kondisi masa depan (<strong>to-be</strong>) yang selaras dengan strategi bisnis.
+              EA memastikan bahwa sistem informasi dasar berfungsi dengan baik,
+              efisien, dan skalabel.
+            </p>
+
+            <h2>Peran Cloud Computing dan Virtualisasi</h2>
+            <p>
+              <strong>Cloud computing</strong> dan virtualisasi telah merevolusi arsitektur IT.
+              Virtualisasi memungkinkan pusat data beroperasi lebih efisien
+              dengan mengonsolidasikan beban kerja. Sementara <strong>cloud computing</strong>
+              (publik, privat, atau hibrida) menambah kelincahan operasional
+              (<strong>agility</strong>). Layanan <strong>cloud</strong> utama meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>SaaS (Software as a Service):</strong> Aplikasi seperti Salesforce
+                atau Gmail, di mana pengguna hanya menggunakan perangkat lunak
+                melalui internet.
+              </li>
+              <li>
+                <strong>PaaS (Platform as a Service):</strong> Lingkungan pengembangan dan
+                <strong>hosting</strong>, memungkinkan pengembang fokus pada kode tanpa
+                mengelola infrastruktur dasar.
+              </li>
+              <li>
+                <strong>IaaS (Infrastructure as a Service):</strong> Menyediakan sumber daya
+                komputasi dasar (server, penyimpanan, jaringan) yang sangat
+                fleksibel dan dapat diskalakan.
+              </li>
+            </ul>
+            <p>
+              Model <strong>cloud</strong> ini mengubah investasi Capex (belanja modal) menjadi
+              Opex (biaya operasional), memberikan fleksibilitas finansial yang
+              signifikan.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Investasi dalam tata kelola data dan arsitektur <strong>cloud-ready</strong>
+              bukanlah biaya, melainkan strategi untuk mengurangi risiko,
+              memastikan kepatuhan, dan memaksimalkan potensi nilai dari setiap
+              <strong>byte</strong> informasi Anda. Fondasi IT yang kuat adalah prasyarat untuk
+              inovasi digital.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-1.html" class="nav-prev"
+              >← Bab 1: Bisnis di Era Digital</a
+            >
+            <a href="artikel-3.html" class="nav-next"
+              >Bab 3: Big Data Analytics →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

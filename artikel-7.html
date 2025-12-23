@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 7: Jaringan Sosial | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 7 • E-Commerce & Sosial
+          </div>
+
+          <h1>
+            Kekuatan Web 2.0: Membangun Komunitas dan Mengukur Kinerja Sosial
+          </h1>
+
+          <div class="content">
+            <p>
+              Web 2.0, atau <strong>Social Web</strong>, telah mengubah cara bisnis
+              berinteraksi dengan pelanggan. Era ini ditandai oleh layanan
+              jejaring sosial, kolaborasi online, dan konten yang sebagian besar
+              dihasilkan oleh pengguna (<strong>User-Generated Content</strong>/UGC). Memahami
+              dinamika ini sangat penting untuk strategi pemasaran dan layanan
+              pelanggan modern.
+            </p>
+
+            <h2>Strategi Pemasaran dan Keterlibatan (Engagement)</h2>
+            <p>
+              Di Social Web, bisnis tidak lagi hanya menyiarkan pesan; mereka
+              berpartisipasi dalam percakapan. Platform seperti Facebook,
+              Instagram, LinkedIn, dan TikTok menjadi saluran utama untuk:
+            </p>
+            <ul>
+              <li>
+                <strong>Brand Building:</strong> Menciptakan citra merek yang otentik dan
+                mudah dijangkau.
+              </li>
+              <li>
+                <strong>Customer Service:</strong> Menyediakan dukungan pelanggan secara
+                <strong>real-time</strong> dan transparan.
+              </li>
+              <li>
+                <strong>Viral Marketing:</strong> Memanfaatkan konten yang menarik dan mudah
+                dibagikan untuk meningkatkan jangkauan secara eksponensial.
+              </li>
+            </ul>
+            <p>
+              Konten seperti <strong>blog</strong> dan <strong>microblogs</strong> adalah cara yang efektif
+              untuk membangun otoritas dan mendorong diskusi yang relevan.
+            </p>
+
+            <h2>Pengukuran dan Analisis Sosial</h2>
+            <p>
+              Untuk mengoptimalkan strategi sosial, bisnis harus mengukur
+              kinerjanya menggunakan metrik yang relevan. Metrik kunci meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>Engagement Rate:</strong> Jumlah interaksi (suka, komentar, bagikan)
+                dibagi dengan jangkauan (<strong>reach</strong>).
+              </li>
+              <li>
+                <strong>Conversion Rate:</strong> Persentase pengguna yang melakukan tindakan
+                yang diinginkan (misalnya, pembelian) setelah berinteraksi
+                dengan konten sosial.
+              </li>
+              <li>
+                <strong>Social Listening:</strong> Alat untuk memantau, menganalisis, dan
+                merespons percakapan <strong>online</strong> tentang merek, produk, atau
+                pesaing.
+              </li>
+            </ul>
+
+            <h2>Tempat Kerja Sosial (Social Workplace)</h2>
+            <p>
+              Jejaring sosial tidak hanya untuk eksternal. Platform sosial
+              perusahaan digunakan secara internal untuk:
+            </p>
+            <ul>
+              <li>
+                <strong>Knowledge Sharing:</strong> Karyawan dapat berbagi informasi dan
+                keahlian dengan lebih cepat.
+              </li>
+              <li>
+                <strong>E-Learning:</strong> Mendukung pelatihan dan pengembangan
+                kolaboratif.
+              </li>
+              <li>
+                <strong>Crowdsourcing Internal:</strong> Mengumpulkan ide-ide inovatif dari
+                seluruh organisasi.
+              </li>
+            </ul>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Kekuatan Web 2.0 terletak pada komunitas dan konektivitas. Rangkul
+              platform sosial, monitor metrik kinerja Anda, dan ubah
+              <strong>engagement</strong> menjadi nilai bisnis nyata, baik melalui peningkatan
+              penjualan maupun kolaborasi internal yang lebih baik.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-6.html" class="nav-prev"
+              >← Bab 6: Teknologi Pencarian</a
+            >
+            <a href="artikel-8.html" class="nav-next"
+              >Bab 8: Mobile Commerce →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

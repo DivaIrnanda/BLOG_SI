@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 1: Bisnis di Era Digital | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 1 • Strategi & Manajemen
+          </div>
+
+          <h1>
+            Menavigasi Gelombang Digital: Strategi Bisnis di Era Konvergensi
+            Teknologi
+          </h1>
+
+          <div class="content">
+            <p>
+              Setiap bisnis, besar maupun kecil, kini adalah bisnis digital. Era
+              baru ini ditandai oleh konvergensi teknologi besar yang saling
+              terkait: sosial, <strong>mobile</strong>, <strong>big data</strong>, analitik, <strong>cloud</strong>, sensor,
+              dan visualisasi data. Konvergensi ini memungkinkan wawasan,
+              keputusan, dan tindakan <strong>real-time</strong>, mendefinisikan ulang lanskap
+              kompetitif.
+            </p>
+
+            <h2>Pilar Konvergensi Teknologi (SMACIT)</h2>
+            <p>
+              Konvergensi ini sering disingkat menjadi SMACIT (Social, Mobile,
+              Analytics, Cloud, IoT). Kemampuan untuk menggabungkan
+              elemen-elemen ini membantu perusahaan membangun keunggulan
+              kelincahan (<strong>agility</strong>) dan mencapai visi mereka. Sebagai contoh:
+            </p>
+            <ul>
+              <li>
+                <strong>IoT (Internet of Things):</strong> Komunikasi <strong>machine-to-machine</strong>
+                (M2M) memungkinkan produk yang ditanami sensor berbagi data
+                <strong>real-time</strong> yang andal melalui sinyal radio, memberikan
+                visibilitas operasional yang belum pernah ada sebelumnya.
+              </li>
+              <li>
+                <strong>Cloud Computing:</strong> Menyediakan infrastruktur yang elastis dan
+                terjangkau, memungkinkan startup bersaing dengan perusahaan
+                besar tanpa investasi awal yang masif.
+              </li>
+              <li>
+                <strong>Analytics:</strong> Mengubah data yang dihasilkan dari perangkat
+                <strong>mobile</strong> dan sosial menjadi keputusan yang dapat
+                ditindaklanjuti.
+              </li>
+            </ul>
+
+            <h2>Peran Strategis Sistem Informasi</h2>
+            <p>
+              Sistem informasi (SI) modern bukan hanya alat pendukung
+              operasional, melainkan senjata strategis yang dapat meningkatkan
+              profitabilitas dan posisi pasar. Pemanfaatan IT yang tepat
+              memungkinkan bisnis membuat keputusan dan mengambil tindakan tepat
+              pada saat itu juga (<strong>in the moment</strong>). Hal ini memerlukan
+              pergeseran dari sekadar otomatisasi tugas menjadi pendorong
+              inovasi model bisnis.
+            </p>
+
+            <h3>Manajemen Proses Bisnis (BPM)</h3>
+            <p>
+              BPM adalah disiplin untuk memahami, merancang, mengotomatisasi,
+              dan mengelola proses bisnis secara berkelanjutan. Peningkatan
+              proses bisnis merupakan inti dari kinerja yang optimal. Tujuannya
+              adalah memastikan operasi berjalan efisien, bebas dari hambatan,
+              dan diselaraskan dengan tujuan strategis perusahaan. BPM sering
+              menggunakan teknologi untuk pemodelan, simulasi, dan eksekusi
+              proses.
+            </p>
+
+            <h3>Mengukur Nilai IT</h3>
+            <p>
+              Profesional IT modern harus mampu mengukur dan mengartikulasikan
+              nilai yang dibawa oleh teknologi, bukan hanya biayanya. Keahlian
+              IT sangat penting untuk menambah nilai, mulai dari merencanakan
+              strategi jangka panjang (visi 3-5 tahun) hingga
+              mengimplementasikan inisiatif inovatif yang secara langsung
+              memengaruhi pendapatan atau efisiensi biaya.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Di era digital, stagnasi berarti kemunduran. Jangan hanya
+              bertahan, tapi pimpin perubahan. Pahami tren teknologi, optimalkan
+              proses bisnis Anda, dan jadikan IT sebagai tulang punggung
+              keunggulan kompetitif untuk kinerja yang berkelanjutan.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-14.html" class="nav-prev"
+              >← Bab 14: Risiko Etika</a
+            >
+            <a href="artikel-2.html" class="nav-next"
+              >Bab 2: Tata Kelola Data →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      // Tutup menu ketika link diklik
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      // Tutup menu ketika klik di luar menu
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

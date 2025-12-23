@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Bab 9: Fungsi Bisnis yang Efektif dan Efisien | Insight Digital
+    </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 9 • Aplikasi Bisnis
+          </div>
+
+          <h1>IT sebagai Mesin Efisiensi: Mengoptimalkan Fungsi Bisnis Inti</h1>
+
+          <div class="content">
+            <p>
+              Sistem informasi terapan membantu mengatasi tantangan bisnis di
+              semua tingkatan manajemen, dari pengawasan operasional hingga
+              keputusan strategis. Dengan otomatisasi dan analitik, IT modern
+              mengoptimalkan setiap fungsi bisnis inti, meningkatkan efisiensi
+              dan akurasi.
+            </p>
+
+            <h2>Optimalisasi Manufaktur dan Logistik</h2>
+            <p>
+              Di lantai pabrik, IT adalah kunci untuk efisiensi dan kualitas:
+            </p>
+            <ul>
+              <li>
+                <strong>Manufacturing Execution Systems (MES):</strong> Sistem yang
+                memantau dan melacak pekerjaan yang sedang berlangsung (<strong>work in
+                process</strong>) di pabrik.
+              </li>
+              <li>
+                <strong>Supply Chain Management (SCM) Systems:</strong> Mengoptimalkan
+                aliran informasi dan material di seluruh rantai pasokan.
+              </li>
+              <li>
+                <strong>Lean Manufacturing & JIT (Just-in-Time):</strong> Menggunakan SI
+                untuk meminimalkan limbah dan inventaris dengan memastikan
+                komponen tiba tepat saat dibutuhkan.
+              </li>
+            </ul>
+
+            <h2>Sistem Akuntansi, Keuangan, dan Regulasi</h2>
+            <p>
+              Dalam fungsi keuangan, IT memastikan transparansi dan kepatuhan:
+            </p>
+            <ul>
+              <li>
+                <strong>XBRL (eXtensible Business Reporting Language):</strong> Standar
+                untuk pelaporan keuangan yang memungkinkan pertukaran data
+                secara elektronik yang dapat dibaca mesin, memudahkan analisis
+                dan kepatuhan.
+              </li>
+              <li>
+                <strong>Sistem Anti-Pencucian Uang (AML):</strong> Menggunakan analitik
+                canggih untuk mendeteksi transaksi yang mencurigakan.
+              </li>
+              <li>
+                <strong>Kontrol Internal:</strong> IT memastikan pengendalian yang ketat
+                dalam proses transaksi untuk mencegah penipuan dan kesalahan.
+              </li>
+            </ul>
+
+            <h2>Sistem Penjualan dan Pemasaran</h2>
+            <p>Sistem informasi mendukung strategi pemasaran berbasis data:</p>
+            <ul>
+              <li>
+                <strong>Data-Driven Marketing:</strong> Menggunakan data pelanggan dan tren
+                pasar untuk personalisasi kampanye.
+              </li>
+              <li>
+                <strong>Penetapan Harga Dinamis:</strong> Menyesuaikan harga secara
+                <strong>real-time</strong> berdasarkan permintaan, inventaris, dan harga
+                pesaing.
+              </li>
+            </ul>
+
+            <h2>Sistem Sumber Daya Manusia (SDM)</h2>
+            <p>
+              HRIS (<strong>Human Resources Information Systems</strong>) mengelola seluruh
+              siklus hidup karyawan:
+            </p>
+            <ul>
+              <li>
+                <strong>e-Recruitment:</strong> Menggunakan AI dan analitik untuk mempercepat
+                dan meningkatkan kualitas proses rekrutmen.
+              </li>
+              <li>
+                <strong>Manajemen Kinerja:</strong> Sistem untuk melacak tujuan, memberikan
+                umpan balik, dan mengelola kompensasi.
+              </li>
+              <li>
+                <strong>Kepatuhan SDM:</strong> Memastikan kepatuhan terhadap peraturan
+                ketenagakerjaan dan etika kerja.
+              </li>
+            </ul>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Integrasikan IT ke dalam setiap fungsi bisnis untuk mencapai
+              efisiensi, akurasi, dan kepatuhan yang maksimal. IT harus dilihat
+              sebagai mitra yang meningkatkan nilai, bukan sekadar pusat biaya.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-8.html" class="nav-prev"
+              >← Bab 8: Mobile Commerce</a
+            >
+            <a href="artikel-10.html" class="nav-next"
+              >Bab 10: Enterprise Systems →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

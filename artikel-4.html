@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 4: Jaringan untuk Operasi Efisien | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 4 • Infrastruktur & Keamanan
+          </div>
+
+          <h1>
+            Masa Depan Konektivitas: Mengoptimalkan Jaringan dan Menuju Operasi
+            Berkelanjutan
+          </h1>
+
+          <div class="content">
+            <p>
+              Jaringan data adalah urat nadi operasi modern, memungkinkan
+              transmisi informasi dari server ke pengguna akhir, dari sensor ke
+              <strong>cloud</strong>, dan antar mitra bisnis. Selain kecepatan dan keandalan,
+              infrastruktur jaringan kini harus dirancang untuk skalabilitas dan
+              tanggung jawab lingkungan.
+            </p>
+
+            <h2>Fondasi Jaringan Data</h2>
+            <p>
+              Jaringan data beroperasi berdasarkan protokol standar, terutama
+              TCP/IP. Beberapa perkembangan kunci:
+            </p>
+            <ul>
+              <li>
+                <strong>IPv6:</strong> Standar alamat internet generasi berikutnya yang
+                menyediakan ruang alamat yang jauh lebih besar daripada IPv4,
+                penting untuk mendukung ledakan perangkat IoT.
+              </li>
+              <li>
+                <strong>API (Application Programming Interfaces):</strong> Memungkinkan
+                komunikasi terstandardisasi antar sistem, mengaktifkan integrasi
+                aplikasi dan layanan.
+              </li>
+              <li>
+                <strong>Packet Switching:</strong> Metode transmisi data yang efisien yang
+                memecah data menjadi paket-paket kecil, memastikan penggunaan
+                sumber daya jaringan yang optimal.
+              </li>
+            </ul>
+
+            <h2>Jaringan Nirkabel dan Mobile</h2>
+            <p>
+              Infrastruktur nirkabel dan <strong>mobile</strong> telah menjadi dominan.
+              Teknologi seperti 5G dan Wi-Fi 6 menawarkan kecepatan yang lebih
+              tinggi, latensi yang lebih rendah, dan peningkatan kapasitas,
+              mendukung aplikasi <strong>real-time</strong> dan lingkungan IoT yang padat.
+              Konektivitas ini sangat penting untuk:
+            </p>
+            <ul>
+              <li>
+                <strong>BYOD (Bring Your Own Device):</strong> Memungkinkan karyawan
+                mengakses sistem perusahaan dari perangkat pribadi.
+              </li>
+              <li>
+                <strong>Kolaborasi Real-time:</strong> Memfasilitasi komunikasi yang lancar
+                melalui VoIP, video conference, dan alat kolaborasi berbasis
+                <strong>cloud</strong>.
+              </li>
+              <li>
+                <strong>Mobile Commerce:</strong> Mendukung transaksi dan layanan berbasis
+                lokasi.
+              </li>
+            </ul>
+
+            <h2>Optimalisasi dan Keberlanjutan Jaringan (Green IT)</h2>
+            <p>
+              Operasi jaringan yang efisien harus mempertimbangkan isu
+              keberlanjutan dan etika. Komponen IT, terutama pusat data,
+              mengonsumsi energi dalam jumlah besar. Konsep <strong>Green IT</strong> mencakup:
+            </p>
+            <ul>
+              <li>
+                <strong>Efisiensi Pusat Data:</strong> Mengurangi konsumsi daya melalui
+                virtualisasi, penggunaan peralatan hemat energi, dan pendinginan
+                yang lebih baik.
+              </li>
+              <li>
+                <strong>E-Waste Management:</strong> Penanganan limbah elektronik yang
+                bertanggung jawab dan praktik daur ulang.
+              </li>
+              <li>
+                <strong>Pengadaan Ramah Lingkungan:</strong> Memilih pemasok yang menggunakan
+                praktik produksi berkelanjutan.
+              </li>
+            </ul>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Manajemen jaringan modern tidak hanya tentang menjaga koneksi,
+              tetapi juga tentang menyediakan landasan yang aman, fleksibel, dan
+              bertanggung jawab secara lingkungan. Jadikan jaringan Anda sebagai
+              mesin efisiensi dan alat untuk mencapai tujuan keberlanjutan
+              perusahaan Anda.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-3.html" class="nav-prev"
+              >← Bab 3: Big Data Analytics</a
+            >
+            <a href="artikel-5.html" class="nav-next"
+              >Bab 5: Keamanan Siber →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

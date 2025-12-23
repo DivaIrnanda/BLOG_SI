@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 12: Strategi IT dan Balanced Scorecard | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 12 • Strategi & Manajemen
+          </div>
+
+          <h1>
+            Menyelaraskan Teknologi dengan Tujuan Bisnis: Peran Strategi IT dan
+            Balanced Scorecard
+          </h1>
+
+          <div class="content">
+            <p>
+              Strategi IT yang efektif harus selaras, atau bahkan terintegrasi,
+              dengan strategi bisnis perusahaan. Tanpa keselarasan ini,
+              investasi teknologi sering kali berakhir sebagai proyek yang mahal
+              tanpa memberikan nilai kompetitif yang diharapkan.
+            </p>
+
+            <h2>Proses Perencanaan Strategis IT</h2>
+            <p>
+              Perencanaan strategis IT dimulai dengan analisis mendalam terhadap
+              lingkungan bisnis dan kemampuan internal. Kerangka kerja yang
+              digunakan meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>Analisis SWOT:</strong> Mengidentifikasi <strong>Strengths</strong> (Kekuatan),
+                <strong>Weaknesses</strong> (Kelemahan), <strong>Opportunities</strong> (Peluang), dan
+                <strong>Threats</strong> (Ancaman) terkait teknologi.
+              </li>
+              <li>
+                <strong>Lima Kekuatan Porter:</strong> Menganalisis daya saing industri untuk
+                mengidentifikasi bagaimana IT dapat menciptakan hambatan masuk
+                (<strong>barriers to entry</strong>) atau meningkatkan daya tawar (<strong>bargaining
+                power</strong>).
+              </li>
+            </ul>
+            <p>
+              Hasilnya adalah pernyataan arah strategis yang memandu
+              pengalokasian sumber daya dan proyek IT.
+            </p>
+
+            <h2>Balanced Scorecard (BSC) dalam IT</h2>
+            <p>
+              BSC adalah kerangka kerja manajemen kinerja strategis yang
+              digunakan untuk menerjemahkan visi dan strategi perusahaan menjadi
+              tindakan operasional. BSC memastikan pengukuran tidak hanya
+              berfokus pada hasil finansial (<strong>lagging indicators</strong>) tetapi juga
+              pada faktor-faktor yang mendorong hasil di masa depan (<strong>leading
+              indicators</strong>).
+            </p>
+            <p>BSC mengukur kinerja dari empat perspektif utama:</p>
+            <ol>
+              <li>
+                <strong>Perspektif Keuangan:</strong> Apakah investasi IT memberikan nilai
+                ekonomi (misalnya, ROI yang lebih tinggi)?
+              </li>
+              <li>
+                <strong>Perspektif Pelanggan:</strong> Apakah IT meningkatkan pengalaman
+                pelanggan (misalnya, peningkatan skor kepuasan pelanggan)?
+              </li>
+              <li>
+                <strong>Perspektif Proses Internal:</strong> Apakah IT meningkatkan efisiensi
+                dan kualitas proses bisnis inti (misalnya, pengurangan waktu
+                siklus pesanan)?
+              </li>
+              <li>
+                <strong>Perspektif Pembelajaran & Pertumbuhan:</strong> Apakah organisasi
+                memiliki infrastruktur, keterampilan, dan budaya yang diperlukan
+                untuk inovasi (misalnya, peningkatan pelatihan karyawan IT)?
+              </li>
+            </ol>
+
+            <h2>Strategi Sourcing IT</h2>
+            <p>
+              Keputusan tentang <strong>outsourcing</strong>, <strong>offshoring</strong>, dan adopsi <strong>cloud</strong>
+              harus didasarkan pada strategi yang jelas untuk mengelola biaya,
+              risiko, dan keunggulan kompetitif. Keputusan <strong>sourcing</strong> yang tepat
+              memungkinkan perusahaan fokus pada kompetensi inti mereka sambil
+              mendelegasikan fungsi non-inti.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Jadikan IT sebagai pendorong utama strategi, bukan sekadar
+              departemen pendukung. Gunakan <strong>Balanced Scorecard</strong> untuk mengukur
+              dan mengartikulasikan kontribusi nilai IT secara komprehensif
+              kepada seluruh pemangku kepentingan.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-11.html" class="nav-prev"
+              >← Bab 11: Visualisasi Data</a
+            >
+            <a href="artikel-13.html" class="nav-next"
+              >Bab 13: Manajemen Proyek →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

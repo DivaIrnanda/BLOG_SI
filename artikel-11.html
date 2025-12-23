@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 11: Visualisasi Data dan GIS | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 11 • Data & Analytics
+          </div>
+
+          <h1>Seni Membuat Keputusan: Mengubah Data Menjadi Wawasan Visual</h1>
+
+          <div class="content">
+            <p>
+              Di tengah banjir Big Data, kemampuan untuk dengan cepat memahami
+              dan mengkomunikasikan wawasan dari data adalah aset penting.
+              Visualisasi data mengubah data mentah menjadi representasi grafis,
+              mempercepat pemahaman, penemuan pola, dan pengambilan keputusan.
+            </p>
+
+            <h2>Prinsip Visualisasi yang Efektif</h2>
+            <p>
+              Visualisasi yang efektif harus mengikuti prinsip-prinsip desain
+              untuk memastikan kejelasan dan integritas data:
+            </p>
+            <ul>
+              <li><strong>Kejelasan:</strong> Grafik harus mudah dibaca dan dipahami.</li>
+              <li>
+                <strong>Integritas Data:</strong> Representasi visual harus secara akurat
+                mencerminkan data yang mendasarinya (misalnya, tidak
+                memutarbalikkan skala).
+              </li>
+              <li>
+                <strong>Relevansi:</strong> Fokus hanya pada metrik yang paling penting untuk
+                tujuan bisnis.
+              </li>
+            </ul>
+
+            <h2>Digital Dashboards (Dasbor Digital)</h2>
+            <p>
+              Dasbor adalah antarmuka visual yang menampilkan metrik kinerja
+              utama (KPI) perusahaan secara <strong>real-time</strong>. Dasbor yang efektif:
+            </p>
+            <ul>
+              <li>
+                <strong>Dasbor Operasional:</strong> Memantau aktivitas harian dan
+                memungkinkan tindakan segera (misalnya, status <strong>server</strong> atau
+                volume panggilan <strong>call center</strong>).
+              </li>
+              <li>
+                <strong>Dasbor Strategis:</strong> Memantau kinerja terhadap tujuan strategis
+                jangka panjang.
+              </li>
+              <li>
+                <strong>Enterprise Data Mashups:</strong> Memungkinkan integrasi data dari
+                berbagai sumber (internal dan eksternal) ke dalam satu antarmuka
+                visual yang terpadu, memberikan pandangan holistik.
+              </li>
+            </ul>
+
+            <h2>Geographic Information Systems (GIS)</h2>
+            <p>
+              GIS adalah sistem yang mengintegrasikan, menyimpan, mengedit,
+              menganalisis, dan memetakan data geografis. GIS sangat berharga
+              untuk:
+            </p>
+            <ul>
+              <li>
+                <strong>Retail:</strong> Menentukan lokasi toko yang optimal berdasarkan
+                demografi pelanggan.
+              </li>
+              <li>
+                <strong>Logistik:</strong> Mengoptimalkan rute pengiriman dan manajemen
+                armada.
+              </li>
+              <li>
+                <strong>Analisis Risiko:</strong> Memvisualisasikan risiko bencana alam atau
+                kriminalitas di suatu wilayah.
+              </li>
+            </ul>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Kekuatan visualisasi data terletak pada kemampuannya untuk
+              mengkomunikasikan kompleksitas dengan kesederhanaan. Gunakan
+              visualisasi data dan GIS untuk memangkas waktu dari wawasan ke
+              tindakan, memberikan keunggulan kompetitif yang signifikan.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-10.html" class="nav-prev"
+              >← Bab 10: Enterprise Systems</a
+            >
+            <a href="artikel-12.html" class="nav-next">Bab 12: Strategi IT →</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

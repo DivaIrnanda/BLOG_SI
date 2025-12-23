@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Bab 14: Risiko Etika dan Tanggung Jawab Inovasi IT | Insight Digital
+    </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 14 • Etika & Proyek
+          </div>
+
+          <h1>
+            Etika di Garis Depan Teknologi: Mengelola Risiko Privasi dan Inovasi
+          </h1>
+
+          <div class="content">
+            <p>
+              Seiring dengan akselerasi inovasi IT—termasuk Kecerdasan Buatan
+              (AI), data besar, dan IoT—tantangan etika, sosial, dan hukum
+              menjadi semakin menonjol. Sebagai pemimpin, Anda harus mengelola
+              risiko yang terkait dengan privasi, pembajakan, dan bias
+              algoritma.
+            </p>
+
+            <h2>Isu Utama: Privasi dan NORA</h2>
+            <p>
+              Salah satu isu etika paling penting adalah privasi data. Meskipun
+              banyak pengguna secara sukarela berbagi informasi (<strong>privacy
+              paradox</strong>), perusahaan memiliki kewajiban untuk melindunginya.
+              Teknik analitik baru seperti NORA (<strong>Non-Obvious Relationship
+              Awareness</strong>) memungkinkan perusahaan mengumpulkan data dari
+              berbagai sumber untuk mengidentifikasi hubungan yang sebelumnya
+              tidak diketahui, yang dapat menimbulkan kekhawatiran serius
+              tentang pengawasan dan profil data.
+            </p>
+            <p>Strategi privasi yang harus diterapkan meliputi:</p>
+            <ul>
+              <li>
+                <strong>Opt-in</strong> <strong>vs.</strong> <strong>Opt-out</strong> <strong>Policies:</strong> Mengutamakan
+                izin eksplisit (<strong>opt-in</strong>) dari pengguna untuk pengumpulan data.
+              </li>
+              <li>
+                <strong>Privacy by Design:</strong> Membangun perlindungan privasi ke dalam
+                sistem dan proses sejak awal.
+              </li>
+              <li>
+                <strong>Anonymization:</strong> Menghapus data pribadi yang sensitif dari set
+                data yang digunakan untuk analitik.
+              </li>
+            </ul>
+
+            <h2>Etika dalam Penggunaan Teknologi</h2>
+            <p>
+              Perilaku karyawan terkait IT harus dipandu oleh kode etik dan
+              kebijakan penggunaan yang dapat diterima (<strong>Acceptable Use
+              Policies</strong> / AUPs) yang jelas. Isu-isu yang perlu ditangani
+              meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>Pembajakan Digital:</strong> Melindungi hak kekayaan intelektual (IP)
+                perusahaan dan menghormati hak cipta pihak lain.
+              </li>
+              <li>
+                <strong>Netiquette:</strong> Mengatur perilaku <strong>online</strong> yang profesional dan
+                etis.
+              </li>
+              <li>
+                <strong>Bias Algoritma:</strong> Mengatasi potensi diskriminasi yang timbul
+                dari keputusan yang didorong oleh sistem AI yang dilatih dengan
+                data yang bias.
+              </li>
+            </ul>
+
+            <h2>Tanggung Jawab Sosial Perusahaan (CSR) IT</h2>
+            <p>
+              Perusahaan memiliki tanggung jawab sosial untuk memastikan bahwa
+              teknologi yang mereka kembangkan dan gunakan memberikan dampak
+              positif pada masyarakat, termasuk:
+            </p>
+            <ul>
+              <li>
+                <strong>Akses Digital:</strong> Memastikan teknologi dapat diakses oleh semua
+                lapisan masyarakat.
+              </li>
+              <li>
+                <strong>Keberlanjutan Lingkungan:</strong> Menerapkan praktik <strong>Green IT</strong>
+                (dibahas di Bab 4) dan mengurangi jejak karbon.
+              </li>
+            </ul>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Etika bukan hanya tentang kepatuhan hukum, tetapi tentang memimpin
+              dengan integritas. Sebagai pemimpin IT, Anda harus memprioritaskan
+              etika dalam desain sistem, melindungi privasi pengguna, dan
+              memastikan bahwa inovasi teknologi yang Anda dorong memberikan
+              manfaat bagi bisnis dan masyarakat.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-13.html" class="nav-prev"
+              >← Bab 13: Manajemen Proyek</a
+            >
+            <a href="artikel-1.html" class="nav-next"
+              >Bab 1: Bisnis di Era Digital →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>

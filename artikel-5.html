@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bab 5: Keamanan Siber dan Manajemen Risiko | Insight Digital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">Sistem Informasi</div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav id="nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="article-detail">
+      <div class="container">
+        <article>
+          <div class="article-meta">
+            Bab 5 • Infrastruktur & Keamanan
+          </div>
+
+          <h1>
+            Benteng Digital Anda: Strategi Komprehensif untuk Keamanan Siber dan
+            Kepatuhan
+          </h1>
+
+          <div class="content">
+            <p>
+              Ancaman siber terus berkembang, menjadikannya risiko utama dalam
+              berbisnis, mulai dari <strong>phishing</strong> hingga <strong>ransomware</strong> canggih.
+              Manajemen risiko siber yang efektif adalah prioritas manajemen
+              yang melibatkan teknologi, kebijakan, dan kesadaran pengguna.
+            </p>
+
+            <h2>Tiga Pilar Keamanan (CIA Triad)</h2>
+            <p>
+              Model dasar keamanan siber didasarkan pada tiga prinsip utama:
+            </p>
+            <ul>
+              <li>
+                <strong>Confidentiality (Kerahasiaan):</strong> Memastikan bahwa informasi
+                hanya dapat diakses oleh pihak yang berwenang (dilindungi oleh
+                enkripsi dan <strong>access control</strong>).
+              </li>
+              <li>
+                <strong>Integrity (Integritas):</strong> Memastikan bahwa data akurat dan
+                tidak diubah tanpa izin (dilindungi oleh <strong>hashing</strong> dan kontrol
+                versi).
+              </li>
+              <li>
+                <strong>Availability (Ketersediaan):</strong> Memastikan bahwa sistem dan
+                data dapat diakses oleh pengguna saat dibutuhkan (dilindungi
+                oleh redundansi dan <strong>Disaster Recovery Plan</strong>).
+              </li>
+            </ul>
+
+            <h2>Lanskap Ancaman dan Pertahanan Berlapis</h2>
+            <p>
+              Ancaman siber modern bersifat terorganisir dan kompleks. Beberapa
+              ancaman utama meliputi:
+            </p>
+            <ul>
+              <li>
+                <strong>Advanced Persistent Threats (APT):</strong> Serangan tersembunyi
+                yang dilakukan dalam jangka waktu lama untuk mencuri data.
+              </li>
+              <li>
+                <strong>Ransomware:</strong> Perangkat lunak yang mengenkripsi data korban
+                dan menuntut tebusan.
+              </li>
+              <li>
+                <strong>Zero-Day Attacks:</strong> Memanfaatkan kerentanan perangkat lunak
+                yang belum diketahui oleh vendor.
+              </li>
+            </ul>
+            <p>
+              Pertahanan harus bersifat berlapis (Defense-in-Depth), mencakup
+              <strong>firewall</strong> jaringan, perlindungan titik akhir (<strong>endpoint
+              security</strong>), sistem deteksi intrusi (<strong>IDS/IPS</strong>), dan otentikasi
+              multi-faktor (MFA).
+            </p>
+
+            <h2>Keamanan Cloud dan Mobile</h2>
+            <p>
+              Dengan adopsi <strong>cloud</strong> dan <strong>mobile</strong>, fokus keamanan harus
+              diperluas. Prinsip <strong>Shared Responsibility Model</strong> dalam <strong>cloud</strong>
+              mendefinisikan tanggung jawab keamanan antara penyedia layanan
+              (<strong>cloud provider</strong>) dan pelanggan (<strong>user</strong>).
+            </p>
+
+            <h2>Kepatuhan (Compliance) dan Kontrol Internal</h2>
+            <p>
+              Kepatuhan terhadap regulasi seperti SOX (Sarbanes-Oxley Act) untuk
+              laporan keuangan atau regulasi data seperti GDPR sangat penting.
+              Kontrol internal harus terintegrasi dalam sistem IT untuk mencegah
+              penipuan. Audit dan pemantauan terus-menerus diperlukan untuk
+              membuktikan kepatuhan dan menjaga integritas operasional.
+            </p>
+
+            <h2>Kesimpulan & CTA</h2>
+            <p>
+              Keamanan siber adalah investasi, bukan biaya, dan merupakan
+              tanggung jawab bersama dari IT, manajemen, dan setiap karyawan.
+              Audit dan perkuat kontrol internal Anda secara teratur untuk
+              meminimalkan risiko bisnis dan melindungi aset digital perusahaan
+              Anda.
+            </p>
+          </div>
+
+          <div class="navigasi-artikel">
+            <a href="artikel-4.html" class="nav-prev">← Bab 4: Jaringan</a>
+            <a href="artikel-6.html" class="nav-next"
+              >Bab 6: Teknologi Pencarian →</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Sistem Informasi. Muhammad Diva Irnanda.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      const navLinks = nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', function(event) {
+        const isClickInside = nav.contains(event.target) || hamburger.contains(event.target);
+        if (!isClickInside && nav.classList.contains('active')) {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    </script>
+  </body>
+</html>
